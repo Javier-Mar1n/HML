@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Is Left: maqueta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080c11; --gun:#0d1218; --panel:#141b23; --panel2:#1b242e; --line:#2c3743;
+  --ti1:#f1f4f7; --ti2:#c4cdd6; --ti3:#8794a1; --ti4:#56626e;
+  --a1:#ff8a4c; --a2:#e0264a; --a3:#9b1f6b; --onacc:#ffffff; --ar:224,38,74; --glow1:#3a1c1c; --glow2:#2a1233;
+  --cham:linear-gradient(120deg,var(--a1) 0%,var(--a2) 52%,var(--a3) 100%);
+  --steel:linear-gradient(145deg,#e9eef3 0%,#9aa6b2 28%,#59646f 52%,#c7d0d9 76%,#6d7884 100%);
+  --ok:linear-gradient(135deg,#0c6f66 0%,#2cae8f 100%);
+  --warn:linear-gradient(135deg,#7d6a3f 0%,#d8c49a 100%);
+  --bad:linear-gradient(135deg,#4a1730 0%,#a8324f 100%);
+  --amber:#e0b04a;
+  --navbg:#0a0f14; --inputbg:#0a0f14; --gbin:linear-gradient(165deg,#18222d,#0f151c); --barbg:#222c36; --swoff:#2a343f;
+  --chipbg:#ffffff10; --chipbg2:#ffffff14; --dlgbg:linear-gradient(165deg,#26323e,#141b23); --scrim:#05080cb8;
+  --bubbg:linear-gradient(165deg,#242f3b,#121920); --bubline:#ffffff2a;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme=cobre]{--a1:#ffc58a;--a2:#d9823f;--a3:#8c4a28;--onacc:#1a0e06;--ar:217,130,63;--glow1:#33200f;--glow2:#2a1a14}
+[data-theme=titanio]{--a1:#f2f5f8;--a2:#a2afbc;--a3:#5d6a77;--onacc:#0a1118;--ar:162,175,188;--glow1:#1d2631;--glow2:#171d26}
+[data-theme=granate]{--a1:#ff7f9e;--a2:#c21f5c;--a3:#5b2180;--onacc:#ffffff;--ar:194,31,92;--glow1:#381222;--glow2:#25143a}
+[data-theme=camaleon]{--a1:#27d3c3;--a2:#3f8cff;--a3:#7a52f0;--onacc:#04101a;--ar:63,140,255;--glow1:#10253a;--glow2:#241d3d}
+[data-theme=oro]{--a1:#ffe27a;--a2:#f0b429;--a3:#9a6208;--onacc:#1a1203;--ar:240,180,41;--glow1:#3a2d0c;--glow2:#2e2210}
+[data-theme=lima]{--a1:#c8f56a;--a2:#5fcf4a;--a3:#1f7a3a;--onacc:#08170a;--ar:95,207,74;--glow1:#1c3314;--glow2:#12301f}
+[data-theme=turquesa]{--a1:#7ff3e6;--a2:#1fc2b5;--a3:#0b6f78;--onacc:#04161a;--ar:31,194,181;--glow1:#0f3235;--glow2:#0d2a33}
+[data-theme=zafiro]{--a1:#6fa8ff;--a2:#2f6df0;--a3:#1a3fa8;--onacc:#ffffff;--ar:47,109,240;--glow1:#0f2040;--glow2:#151d45}
+[data-theme=violeta]{--a1:#b78cff;--a2:#7a4cf0;--a3:#4b2399;--onacc:#ffffff;--ar:122,76,240;--glow1:#25173f;--glow2:#1d1745}
+[data-theme=fucsia]{--a1:#ff8fd1;--a2:#e0309b;--a3:#8f1a68;--onacc:#ffffff;--ar:224,48,155;--glow1:#3a1230;--glow2:#2a1038}
+/* Fondo claro: solo se activa si el usuario lo elige (o si sigue al teléfono y este es claro) */
+[data-bg=light]{--ink:#e6eaf0;--gun:#f3f5f8;--panel:#ffffff;--panel2:#eef1f5;--line:#d5dbe3;--ti1:#121820;--ti2:#3a4552;--ti3:#667382;--ti4:#97a2af;
+  --navbg:#ffffff;--inputbg:#f7f9fb;--gbin:linear-gradient(165deg,#ffffff,#f1f4f8);--barbg:#dfe5ec;--swoff:#cfd6de;--chipbg:#0b121a0d;--chipbg2:#0b121a12;
+  --dlgbg:linear-gradient(165deg,#ffffff,#eef1f5);--scrim:#0a101670;--bubbg:linear-gradient(165deg,#ffffff,#e9edf2);--bubline:#00000024;--glow1:#ffffff;--glow2:#dce4ee}
+[data-bg=light] .pill{color:var(--a3)}
+[data-bg=light] .pill.off{color:#8a5a00}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);color:var(--ti1);background:radial-gradient(1200px 700px at 20% -10%,var(--glow1) 0%,transparent 60%),radial-gradient(900px 600px at 90% 10%,var(--glow2) 0%,transparent 55%),var(--ink);padding:56px 40px 80px;min-height:100vh}
+h1{font-family:var(--serif);font-size:56px;font-weight:700;letter-spacing:.5px}
+.lead{color:var(--ti3);font-size:16px;margin-top:8px;max-width:660px;line-height:1.55}
+.sw-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sw-row i{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff22;display:block}
+h2{font-family:var(--serif);font-size:32px;font-weight:600;margin:64px 0 6px}
+.sub{color:var(--ti3);font-size:14px;margin-bottom:28px;max-width:700px;line-height:1.5}
+.board{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+figure{display:flex;flex-direction:column;gap:14px;align-items:center}
+figcaption{color:var(--ti2);font-size:14px}
+
+.phone{width:392px;padding:9px;border-radius:52px;background:var(--steel);box-shadow:0 40px 80px #000a,0 0 0 1px #ffffff18 inset}
+.screen{position:relative;background:var(--gun);border-radius:43px;overflow:hidden;min-height:780px;display:flex;flex-direction:column}
+.fixed .screen{height:780px}
+.status{display:flex;justify-content:space-between;padding:16px 28px 6px;font-size:13px;font-weight:700;color:var(--ti2)}
+.scr{flex:1;overflow:auto;padding:10px 20px 24px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--navbg);padding:6px 8px 18px}
+.nav button{flex:1;background:none;border:0;color:var(--ti4);font:500 13px var(--sans);padding:12px 0 10px;position:relative;cursor:pointer}
+.nav button.on{color:var(--ti1);font-weight:700}
+.nav button.on::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:3px;border-radius:3px;background:var(--cham)}
+
+.brand{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;color:var(--ti1)}
+.tag{font-size:13px;color:var(--ti3);margin-top:6px}
+.t2{font-family:var(--serif);font-size:23px;font-weight:700;color:var(--ti1)}
+.mut{color:var(--ti3);font-size:13px;line-height:1.45}
+.gear{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);color:var(--ti2);cursor:pointer;flex:none}
+
+.gb{background:var(--cham);padding:1px;border-radius:24px}
+.gb>.in{background:var(--gbin);border-radius:23px;padding:18px}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.flat{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(var(--ar),.16);color:var(--a1);border:1px solid rgba(var(--ar),.4)}
+.pill.off{background:#e0b04a1f;color:var(--amber);border-color:#e0b04a55}
+.btn{border:0;border-radius:14px;padding:13px 16px;font:700 14px var(--sans);color:#071018;background:var(--steel);cursor:pointer;text-align:center}
+.btn.c{background:var(--cham);color:var(--onacc)}
+.btn.g{background:transparent;color:var(--ti2);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px rgba(var(--ar),.8);flex:none}
+.dot.off{background:var(--amber);box-shadow:0 0 10px #e0b04a99}
+.warnb{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:#e0b04a14;border:1px solid #e0b04a50}
+.warnb b{font-size:14px}
+
+.sw{width:46px;height:27px;border-radius:99px;background:var(--swoff);position:relative;cursor:pointer;flex:none;border:1px solid var(--line);transition:.2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:var(--steel);transition:.2s}
+.sw.on{background:var(--cham);border-color:transparent}
+.sw.on::after{left:21px;background:#fff}
+
+.f{display:flex;flex-direction:column;gap:5px;flex:1}
+.f label{font-size:12px;color:var(--ti3)}
+.f input{background:var(--inputbg);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--ti1);font:500 15px var(--sans);width:100%;outline:0}
+.f input:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(var(--ar),.25)}
+.two{display:flex;gap:10px}
+
+.bar{height:8px;border-radius:8px;background:var(--barbg);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--cham)}
+.bar.s i{background:linear-gradient(90deg,#59646f,#c7d0d9)}
+
+.res,.panel{border-radius:22px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 1px 0 #ffffff40,0 14px 30px #0008}
+.ok{background:var(--ok)} .warn{background:var(--warn);color:#17120a} .bad{background:var(--bad)}
+.verd{font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:#00000033}
+.warn .verd{background:#17120a22}
+.big{font-family:var(--serif);font-size:54px;font-weight:700;line-height:.95}
+.big small{font:500 14px var(--sans);opacity:.8;margin-left:8px}
+.mets{display:flex;gap:8px}
+.mets div{flex:1;background:#00000026;border-radius:12px;padding:9px 10px;font-size:12px}
+.warn .mets div{background:#17120a1a}
+.mets b{display:block;font-size:15px;margin-bottom:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#ffffff26}
+.warn .chips span{background:#17120a22}
+.note{font-size:12px;opacity:.92;line-height:1.4}
+
+.hoy .n{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.h{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.lt{width:12px;height:36px;border-radius:6px;flex:none}
+.lt.ok{background:var(--ok)}.lt.warn{background:var(--warn)}.lt.bad{background:var(--bad)}
+.ck{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--ti4);flex:none;cursor:pointer;display:grid;place-items:center;font-size:14px;color:transparent}
+.ck.on{background:var(--cham);border-color:transparent;color:var(--onacc);font-weight:800}
+.h b{font-size:15px}.h .mut{font-size:12px}
+
+.ride{position:relative;flex:1;background:linear-gradient(180deg,#131c26,#0b1118);overflow:hidden;min-height:660px}
+.ride::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,#ffffff08 0 1px,transparent 1px 46px),repeating-linear-gradient(-55deg,#ffffff06 0 1px,transparent 1px 60px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f4f7;color:#10161c;border-radius:28px 28px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:10px}
+.sheet .pr{font:700 34px var(--sans)}
+.sheet .l{font-size:14px;color:#46515c}
+.sheet .bt{display:flex;gap:10px;margin-top:6px}
+.sheet .bt div{flex:1;text-align:center;padding:14px;border-radius:14px;font-weight:700;font-size:15px}
+.rj{background:#dfe4e9;color:#2a343f}.ac{background:#10161c;color:#fff}
+.over{position:absolute;left:12px;right:12px;top:8px;z-index:3;pointer-events:none}
+.bub{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:99px;background:var(--bubbg);border:1px solid var(--bubline);box-shadow:0 12px 28px #0008,inset 0 1px 0 #ffffff22;font-size:14px}
+.bub.open{display:flex;flex-direction:column;align-items:stretch;gap:12px;border-radius:22px;padding:16px}
+.bub.fix{border-color:#e0b04a88}
+.me{position:absolute;left:50%;top:58%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--cham);box-shadow:0 0 0 8px rgba(var(--ar),.25),0 0 0 20px rgba(var(--ar),.1)}
+.demo{display:flex;gap:8px;padding:0 20px 12px}
+.demo .btn{flex:1;padding:10px 0;font-size:13px}
+
+.scrim{position:absolute;inset:0;z-index:10;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:22px}
+.dlg{width:100%;background:var(--dlgbg);border:1px solid var(--bubline);border-radius:30px;padding:26px 20px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 30px 60px #000c,inset 0 1px 0 #ffffff30}
+.dlg .ic{width:54px;height:54px;border-radius:50%;background:var(--cham);display:grid;place-items:center;color:var(--onacc)}
+.dlg h3{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.15}
+.dlg h3 b{color:var(--ti1)}
+.dlg .why{font-size:13px;color:var(--ti3);line-height:1.45;margin-top:-4px}
+.dlg .bs{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.dbtn{padding:16px;border-radius:16px;font-weight:700;font-size:15px;cursor:pointer;background:var(--chipbg2);color:var(--ti1)}
+.dbtn.y{background:var(--steel);color:#071018}
+
+.art{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px #0008}
+.art svg{display:block;width:100%;height:auto}
+.wb{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;text-align:center}
+.chips2{display:flex;gap:8px}
+.chip{flex:1;padding:10px 6px;border-radius:14px;background:var(--chipbg);border:1px solid var(--line);text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:var(--ti2)}
+.chip.sel{background:rgba(var(--ar),.18);border-color:var(--a2);color:var(--ti1)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 .chip{font-size:12px;line-height:1.35}
+.grid3 .chip span{display:block;font-size:18px}
+.lbl{font-size:13px;color:var(--ti3)}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sws .chip{font-size:11px;padding:9px 3px;line-height:1.25}
+.sws .chip i{width:28px!important;height:28px!important}
+.sws .chip i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 6px;border:1px solid #ffffff33}
+@media (prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
+</style>
+</head>
+<body>
+
+<h1>How Much Is Left</h1>
+<p class="lead">Maqueta completa de la app. El conductor no sale de Uber, 99 o inDrive: el análisis flota encima del mapa. Paleta de acero titanio con reflejos de rojo camaleón metalizado. Fondo oscuro por defecto, con opción clara o igual al teléfono, y 11 colores principales opcionales.</p>
+<div class="sw-row">
+  <i style="background:#0d1218"></i><i style="background:linear-gradient(145deg,#e9eef3,#59646f,#c7d0d9)"></i>
+  <i style="background:linear-gradient(120deg,#ff8a4c,#e0264a,#9b1f6b)"></i>
+  <i style="background:linear-gradient(135deg,#ffc58a,#d9823f,#8c4a28)"></i>
+  <i style="background:linear-gradient(135deg,#ff7f9e,#c21f5c,#5b2180)"></i>
+  <i style="background:linear-gradient(135deg,#27d3c3,#3f8cff,#7a52f0)"></i><i style="background:linear-gradient(135deg,#ffe27a,#f0b429,#9a6208)"></i><i style="background:linear-gradient(135deg,#c8f56a,#5fcf4a,#1f7a3a)"></i>
+  <i style="background:linear-gradient(135deg,#7ff3e6,#1fc2b5,#0b6f78)"></i><i style="background:linear-gradient(135deg,#6fa8ff,#2f6df0,#1a3fa8)"></i><i style="background:linear-gradient(135deg,#b78cff,#7a4cf0,#4b2399)"></i><i style="background:linear-gradient(135deg,#ff8fd1,#e0309b,#8f1a68)"></i>
+  <i style="background:linear-gradient(135deg,#0c6f66,#2cae8f)"></i><i style="background:linear-gradient(135deg,#7d6a3f,#d8c49a)"></i><i style="background:linear-gradient(135deg,#4a1730,#a8324f)"></i>
+</div>
+
+<h2>Prototipo interactivo</h2>
+<p class="sub">Empieza en la bienvenida: elige idioma y país, concede los permisos y explora. Si tocas "No permitir", la burbuja flotante y el aviso de Inicio vuelven a ofrecerte el permiso. El engranaje abre los ajustes, donde cambias idioma, país, fondo (oscuro, claro o como el teléfono) y color principal.</p>
+<div class="board"><figure><div class="phone" id="proto"></div><figcaption>Prototipo</figcaption></figure></div>
+
+<h2>Todas las pantallas</h2>
+<p class="sub">Cada marco es un teléfono completo, listo para importar como capas editables. Los textos principales cambian con el idioma elegido.</p>
+<div class="board" id="board"></div>
+
+<script>
+/* ---------- Estado ---------- */
+let lang = 'es', ci = 0, theme = 'rojo', mode = 'dark';
+const CPK = 0.388;
+const COUNTRIES = [
+  {f:'🇧🇷', n:'Brasil', c:'BRL', s:'R$', k:1, d:2}, {f:'🇦🇷', n:'Argentina', c:'ARS', s:'$', k:200, d:0},
+  {f:'🇲🇽', n:'México', c:'MXN', s:'$', k:3.4, d:2}, {f:'🇨🇴', n:'Colombia', c:'COP', s:'$', k:760, d:0},
+  {f:'🇨🇱', n:'Chile', c:'CLP', s:'$', k:170, d:0}, {f:'🇵🇪', n:'Perú', c:'PEN', s:'S/', k:.65, d:2},
+  {f:'🇺🇾', n:'Uruguay', c:'UYU', s:'$U', k:7.5, d:2}, {f:'🇵🇾', n:'Paraguay', c:'PYG', s:'₲', k:1300, d:0},
+  {f:'🇺🇸', n:'Estados Unidos', c:'USD', s:'$', k:.18, d:2}
+];
+const C = () => COUNTRIES[ci];
+const LANGS = [['es', 'Español'], ['pt', 'Português'], ['en', 'English']];
+const THEMES = [['rojo', 'linear-gradient(120deg,#ff8a4c,#e0264a,#9b1f6b)'], ['cobre', 'linear-gradient(120deg,#ffc58a,#d9823f,#8c4a28)'],
+  ['titanio', 'linear-gradient(120deg,#f2f5f8,#a2afbc,#5d6a77)'], ['granate', 'linear-gradient(120deg,#ff7f9e,#c21f5c,#5b2180)'],
+  ['camaleon', 'linear-gradient(120deg,#27d3c3,#3f8cff,#7a52f0)'], ['oro', 'linear-gradient(120deg,#ffe27a,#f0b429,#9a6208)'],
+  ['lima', 'linear-gradient(120deg,#c8f56a,#5fcf4a,#1f7a3a)'], ['turquesa', 'linear-gradient(120deg,#7ff3e6,#1fc2b5,#0b6f78)'],
+  ['zafiro', 'linear-gradient(120deg,#6fa8ff,#2f6df0,#1a3fa8)'], ['violeta', 'linear-gradient(120deg,#b78cff,#7a4cf0,#4b2399)'],
+  ['fucsia', 'linear-gradient(120deg,#ff8fd1,#e0309b,#8f1a68)']];
+const THN = {
+  es: ['Rojo camaleón', 'Cobre', 'Titanio', 'Granate', 'Camaleón azul', 'Oro', 'Lima', 'Turquesa', 'Zafiro', 'Violeta', 'Fucsia'],
+  pt: ['Vermelho camaleão', 'Cobre', 'Titânio', 'Granada', 'Camaleão azul', 'Ouro', 'Lima', 'Turquesa', 'Safira', 'Violeta', 'Fúcsia'],
+  en: ['Red chameleon', 'Copper', 'Titanium', 'Garnet', 'Blue chameleon', 'Gold', 'Lime', 'Turquoise', 'Sapphire', 'Violet', 'Fuchsia']
+};
+const TX = {
+ es:{inicio:'Inicio',costos:'Costos',hist:'Historial',ruta:'En ruta',tag:'Tu ganancia real, antes de aceptar',idioma:'Idioma',pais:'País y moneda',moneda:'Moneda',cont:'Continuar',
+  perm:'Permisos',permsub:'Para mostrarte el análisis sobre el mapa de Uber, 99 e inDrive mientras conduces.',p1:'Lectura de pantalla',p1d:'Lee la oferta que aparece en tu app de viajes',p2:'Ventana flotante',p2d:'Muestra el análisis encima del mapa',p3:'Acceso a notificaciones',p3d:'Mide qué app tiene más demanda',
+  allow:'Permitir',deny:'No permitir',ok:'Permitida',falta1:'Falta 1 permiso',falta:'Faltan {n} permisos',activar:'Activar',fix:'Falta un permiso, toca para activarlo',
+  dem:'Demanda ahora',min30:'30 min',lider:'99 lidera la demanda',espera:'esperando ofertas',cierra:'Toca para minimizar',calc:'Calculadora manual',
+  buena:'Buena',dudosa:'Dudosa',mala:'Mala',hora:'por hora',km:'por km',minu:'por minuto',queda:'te quedan',
+  ajustes:'Ajustes',fondo:'Fondo',oscuro:'Oscuro',claro:'Claro',auto:'Como el teléfono',autod:'Sigue el modo claro u oscuro de tu teléfono.',tema:'Color principal',voz:'Avisar por voz',arriba:'Panel arriba',debug:'Modo depuración',reset:'Restablecer ajustes',volver:'Volver',panel:'Panel flotante',
+  q1:'¿Permitir que <b>How Much Is Left</b> lea la pantalla?',w1:'Solo para leer la oferta en Uber, 99 e inDrive. No se envía nada a internet.',
+  q2:'¿Permitir que <b>How Much Is Left</b> se muestre sobre otras apps?',w2:'Para mostrarte el análisis encima del mapa mientras conduces.',
+  q3:'¿Permitir que <b>How Much Is Left</b> acceda a tus notificaciones?',w3:'Para medir qué app tiene más demanda.'},
+ pt:{inicio:'Início',costos:'Custos',hist:'Histórico',ruta:'Na rota',tag:'Seu ganho real, antes de aceitar',idioma:'Idioma',pais:'País e moeda',moneda:'Moeda',cont:'Continuar',
+  perm:'Permissões',permsub:'Para mostrar a análise sobre o mapa do Uber, 99 e inDrive enquanto você dirige.',p1:'Leitura de tela',p1d:'Lê a oferta que aparece no seu app de corrida',p2:'Janela flutuante',p2d:'Mostra a análise sobre o mapa',p3:'Acesso às notificações',p3d:'Mede qual app tem mais demanda',
+  allow:'Permitir',deny:'Não permitir',ok:'Permitida',falta1:'Falta 1 permissão',falta:'Faltam {n} permissões',activar:'Ativar',fix:'Falta uma permissão, toque para ativar',
+  dem:'Demanda agora',min30:'30 min',lider:'99 lidera a demanda',espera:'aguardando ofertas',cierra:'Toque para minimizar',calc:'Calculadora manual',
+  buena:'Boa',dudosa:'Duvidosa',mala:'Ruim',hora:'por hora',km:'por km',minu:'por minuto',queda:'sobra para você',
+  ajustes:'Ajustes',fondo:'Fundo',oscuro:'Escuro',claro:'Claro',auto:'Igual ao celular',autod:'Segue o modo claro ou escuro do seu celular.',tema:'Cor principal',voz:'Avisar por voz',arriba:'Painel no topo',debug:'Modo depuração',reset:'Restaurar ajustes',volver:'Voltar',panel:'Painel flutuante',
+  q1:'Permitir que o <b>How Much Is Left</b> leia a tela?',w1:'Só para ler a oferta no Uber, 99 e inDrive. Nada é enviado à internet.',
+  q2:'Permitir que o <b>How Much Is Left</b> apareça sobre outros apps?',w2:'Para mostrar a análise sobre o mapa enquanto você dirige.',
+  q3:'Permitir que o <b>How Much Is Left</b> acesse suas notificações?',w3:'Para medir qual app tem mais demanda.'},
+ en:{inicio:'Home',costos:'Costs',hist:'History',ruta:'On route',tag:'Your real earnings, before you accept',idioma:'Language',pais:'Country and currency',moneda:'Currency',cont:'Continue',
+  perm:'Permissions',permsub:'So the analysis can show over the Uber, 99 and inDrive map while you drive.',p1:'Screen reading',p1d:'Reads the offer shown in your ride app',p2:'Floating window',p2d:'Shows the analysis over the map',p3:'Notification access',p3d:'Measures which app has more demand',
+  allow:'Allow',deny:"Don’t allow",ok:'Allowed',falta1:'1 permission missing',falta:'{n} permissions missing',activar:'Turn on',fix:'A permission is missing, tap to turn it on',
+  dem:'Demand now',min30:'30 min',lider:'99 leads demand',espera:'waiting for offers',cierra:'Tap to minimize',calc:'Manual calculator',
+  buena:'Good',dudosa:'Doubtful',mala:'Bad',hora:'per hour',km:'per km',minu:'per minute',queda:'you keep',
+  ajustes:'Settings',fondo:'Background',oscuro:'Dark',claro:'Light',auto:'Match phone',autod:'Follows your phone’s light or dark mode.',tema:'Main color',voz:'Announce by voice',arriba:'Panel on top',debug:'Debug mode',reset:'Reset settings',volver:'Back',panel:'Floating panel',
+  q1:'Allow <b>How Much Is Left</b> to read the screen?',w1:'Only to read the offer in Uber, 99 and inDrive. Nothing is sent to the internet.',
+  q2:'Allow <b>How Much Is Left</b> to display over other apps?',w2:'To show the analysis over the map while you drive.',
+  q3:'Allow <b>How Much Is Left</b> to access your notifications?',w3:'To measure which app has more demand.'}
+};
+const T = (k, n) => (TX[lang][k] || TX.es[k] || k).replace('{n}', n);
+
+/* ---------- Formato ---------- */
+function fmt(n, d) {
+  const neg = n < 0 ? '-' : '';
+  let [i, dd] = Math.abs(n).toFixed(d).split('.');
+  const en = lang === 'en';
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.');
+  return neg + (dd ? i + (en ? '.' : ',') + dd : i);
+}
+const f2 = n => fmt(n, 2);
+const money = n => C().s + ' ' + fmt(n * C().k, C().d);
+const mf = n => fmt(n * C().k, C().d);
+
+/* ---------- Ofertas ---------- */
+const OFFERS = {
+  ok:   {app:'Uber',    pay:14.20, pk:1.0, pm:4,  tk:6.5, tm:18, rat:4.92, pg:'Pix'},
+  warn: {app:'99',      pay:9.00,  pk:1.8, pm:6,  tk:5.2, tm:16, rat:4.71, pg:'Cartão'},
+  bad:  {app:'inDrive', pay:6.50,  pk:3.4, pm:11, tk:3.1, tm:9,  rat:4.38, pg:'Dinheiro'}
+};
+function ev(o) {
+  const km = o.pk + o.tk, mn = o.pm + o.tm, net = o.pay - CPK * km;
+  const r = {km, mn, net, nk: net / km, nh: net / (mn / 60), nm: net / mn, why: []};
+  r.light = (net <= 0 || r.nk < .7 || r.nh < 14) ? 'bad' : (r.nk >= 1 && r.nh >= 20) ? 'ok' : 'warn';
+  if (o.rat < 4.5) r.why.push('nota baja');
+  if (o.pk > 3) r.why.push('recogida lejos');
+  if (r.light === 'bad') r.why.unshift('oferta roja');
+  if (r.why.length) r.light = 'bad';
+  return r;
+}
+const WORD = {ok: 'buena', warn: 'dudosa', bad: 'mala'};
+
+function panel(o, extra) {
+  const r = ev(o);
+  return `<div class="panel ${r.light}">
+    <div class="row"><span class="verd">${T(WORD[r.light])}</span><span class="grow"></span><b>${o.app}</b></div>
+    <div class="big">${money(r.nh)}<small>${T('hora')}</small></div>
+    <div class="mets"><div><b>${money(r.nk)}</b>${T('km')}</div><div><b>${money(r.nm)}</b>${T('minu')}</div><div><b>${money(r.net)}</b>${T('queda')}</div></div>
+    <div class="chips"><span>${o.pg}</span><span>★ ${f2(o.rat)}</span><span>${fmt(r.km, 1)} km, ${r.mn} min</span></div>
+    ${r.why.length ? `<div class="note">${r.why.join(', ')}</div>` : ''}
+    ${extra ? `<div class="note">${extra}</div>` : ''}
+  </div>`;
+}
+function rideApp(key) {
+  const o = OFFERS[key];
+  const extra = key === 'ok' ? `99 ${money(17.1 / 1)}/h, Uber ${money(30.8)}/h` : '';
+  return `<div class="ride"><div class="over">${panel(o, extra)}</div>
+    <div class="sheet"><div class="pr">${money(o.pay)}</div>
+      <div class="l">${o.pm} min (${fmt(o.pk, 1)} km)</div><div class="l">${o.tm} min (${fmt(o.tk, 1)} km)</div>
+      <div class="l">★ ${f2(o.rat)}, ${o.pg}</div>
+      <div class="bt"><div class="rj">Recusar</div><div class="ac">Aceitar</div></div></div></div>`;
+}
+function demandRow(name, offers, notes, pct, first) {
+  return `<div style="display:flex;flex-direction:column;gap:6px"><div class="row"><b class="grow">${name}</b><span class="mut">${offers} / ${notes}</span></div>
+    <div class="bar ${first ? '' : 's'}"><i style="width:${pct}%"></i></div></div>`;
+}
+function mapApp(open, missing) {
+  const rows = demandRow('99', 14, 6, 92, true) + demandRow('Uber', 9, 4, 64) + demandRow('inDrive', 3, 2, 26);
+  let inner;
+  if (open) inner = `<div class="row"><span class="dot"></span><b class="grow">${T('dem')}</b><span class="mut">${T('min30')}</span></div>${rows}<div class="mut">${T('cierra')}</div>`;
+  else if (missing) inner = `<span class="dot off"></span><b>${T('fix')}</b>`;
+  else inner = `<span class="dot"></span><b>${T('lider')}</b><span class="mut">${T('espera')}</span>`;
+  return `<div class="ride"><div class="me"></div><div class="over"><div class="bub ${open ? 'open' : ''} ${missing && !open ? 'fix' : ''}" data-bub ${missing && !open ? 'data-fix' : ''}>${inner}</div></div></div>`;
+}
+
+/* ---------- Calculadora ---------- */
+function calcCard(pay, km, mn) {
+  const p = pay / C().k, net = p - CPK * km;
+  if (!(pay > 0 && km > 0 && mn > 0)) return '<div class="res" style="background:var(--panel2)"><span class="mut">…</span></div>';
+  const nk = net / km, nh = net / (mn / 60), nm = net / mn;
+  const l = (net <= 0 || nk < .7 || nh < 14) ? 'bad' : (nk >= 1 && nh >= 20) ? 'ok' : 'warn';
+  return `<div class="res ${l}"><div class="row"><span class="verd">${T(WORD[l])}</span></div><div class="big">${money(nh)}<small>${T('hora')}</small></div>
+    <div class="mets"><div><b>${money(nk)}</b>${T('km')}</div><div><b>${money(nm)}</b>${T('minu')}</div><div><b>${money(net)}</b>${T('queda')}</div></div></div>`;
+}
+
+/* ---------- Piezas ---------- */
+const SW = (on, label) => `<div class="row"><span class="grow">${label}</span><div class="sw ${on ? 'on' : ''}" data-sw></div></div>`;
+const FIELD = (l, v, k) => `<div class="f"><label>${l}</label><input value="${v}" ${k ? 'data-k="' + k + '"' : ''}></div>`;
+const GEAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>';
+const head = (title, tag) => `<div class="row"><div class="grow"><div class="brand">${title}</div><div class="tag">${tag}</div></div><div class="gear" data-go="ajustes">${GEAR}</div></div>`;
+const PERM = (name, desc, ok, i) => `<div class="row" data-perm style="align-items:flex-start;padding-top:10px;border-top:1px solid var(--line)">
+  <span class="dot ${ok ? '' : 'off'}" style="margin-top:5px"></span><div class="grow"><b>${name}</b><div class="mut">${desc}</div></div>
+  ${ok ? `<span class="pill">${T('ok')}</span>` : `<span class="pill off" data-allow="${i}" style="cursor:pointer">${T('allow')}</span>`}</div>`;
+
+const langPicker = () => `<div class="chips2">${LANGS.map(([k, n]) => `<div class="chip ${k === lang ? 'sel' : ''}" data-lang="${k}">${n}</div>`).join('')}</div>`;
+const countryGrid = () => `<div class="grid3">${COUNTRIES.map((c, i) => `<div class="chip ${i === ci ? 'sel' : ''}" data-ct="${i}"><span>${c.f}</span>${c.n}</div>`).join('')}</div>
+  <div class="mut">${T('moneda')}: <b style="color:var(--ti1)">${C().c} (${C().s})</b></div>`;
+
+function art() {
+  return `<div class="art"><svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".55" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".35" stop-color="#9aa6b2"/><stop offset=".6" stop-color="#59646f"/><stop offset="1" stop-color="#d3dbe3"/></linearGradient>
+    <radialGradient id="bg" cx=".3" cy=".1" r="1"><stop offset="0" stop-color="#1d2a38"/><stop offset="1" stop-color="#0b1118"/></radialGradient>
+  </defs>
+  <rect width="340" height="230" fill="url(#bg)"/>
+  <g stroke="#ffffff14" stroke-width="1.2" fill="none"><path d="M0 60L340 20M0 120L340 90M0 180L340 150M60 0L20 230M140 0L110 230M230 0L210 230M310 0L290 230"/></g>
+  <path d="M0 150C70 130 120 175 190 150S300 120 340 135" stroke="#2a4b66" stroke-width="14" fill="none" opacity=".45"/>
+  <g fill="#ffffff0a"><rect x="30" y="30" width="52" height="30" rx="5"/><rect x="150" y="52" width="60" height="26" rx="5"/><rect x="236" y="96" width="56" height="34" rx="5"/><rect x="60" y="170" width="64" height="28" rx="5"/></g>
+  <path d="M26 200C84 196 74 118 148 124S238 62 296 48" stroke="#000" stroke-opacity=".5" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M26 200C84 196 74 118 148 124S238 62 296 48" stroke="url(#gr)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <circle cx="26" cy="200" r="7" fill="#0d1218" stroke="url(#st)" stroke-width="3"/>
+  <path d="M296 14c-14 0-25 11-25 25 0 19 25 40 25 40s25-21 25-40c0-14-11-25-25-25z" fill="url(#gr)"/>
+  <circle cx="296" cy="39" r="9" fill="#0d1218"/>
+  <ellipse cx="246" cy="188" rx="44" ry="10" fill="#000" opacity=".4"/>
+  <g><ellipse cx="246" cy="172" rx="42" ry="14" fill="#59646f"/><rect x="204" y="160" width="84" height="12" fill="#59646f"/><ellipse cx="246" cy="160" rx="42" ry="14" fill="url(#st)"/></g>
+  <g><ellipse cx="246" cy="146" rx="42" ry="14" fill="#59646f"/><rect x="204" y="134" width="84" height="12" fill="#59646f"/><ellipse cx="246" cy="134" rx="42" ry="14" fill="url(#st)"/></g>
+  <ellipse cx="246" cy="134" rx="30" ry="9" fill="none" stroke="#3b4652" stroke-width="1.5"/>
+  <text x="246" y="140" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#27313b">${C().s}</text>
+  </svg></div>`;
+}
+
+/* ---------- Pantallas ---------- */
+const S = {};
+S.bienvenida = () => `${art()}
+  <div><div class="wb">How Much Is Left</div><div class="tag" style="text-align:center">${T('tag')}</div></div>
+  <div class="lbl">${T('idioma')}</div>${langPicker()}
+  <div class="lbl">${T('pais')}</div>${countryGrid()}
+  <div class="btn c" data-start>${T('cont')}</div>`;
+
+S.inicio = (pm = {screen: true, over: true, notif: false}) => {
+  const miss = [pm.screen, pm.over, pm.notif].filter(x => !x).length;
+  const first = [pm.screen, pm.over, pm.notif].indexOf(false);
+  return `${head('How Much Is Left', T('tag'))}
+  ${miss ? `<div class="warnb"><span class="dot off"></span><b class="grow">${miss === 1 ? T('falta1') : T('falta', miss)}</b><span class="pill off" data-allow="${first}" style="cursor:pointer">${T('activar')}</span></div>` : ''}
+  <div class="card"><div class="row"><div class="t2 grow">${T('perm')}</div><span class="pill">${3 - miss} / 3</span></div>
+    <div class="mut">${T('permsub')}</div>
+    ${PERM(T('p1'), T('p1d'), pm.screen, 0)}${PERM(T('p2'), T('p2d'), pm.over, 1)}${PERM(T('p3'), T('p3d'), pm.notif, 2)}</div>
+  <div class="card"><div class="row"><div class="t2 grow">${T('dem')}</div><span class="mut">${T('min30')}</span></div>
+    ${demandRow('99', 14, 6, 92, true)}${demandRow('Uber', 9, 4, 64)}${demandRow('inDrive', 3, 2, 26)}</div>
+  <div class="flat"><div class="t2">${T('calc')}</div>
+    <div class="two">${FIELD(C().c, mf(10.5), 'pay')}${FIELD('km', '7', 'km')}${FIELD('min', '19', 'mn')}</div>
+    <div data-calc>${calcCard(10.5 * C().k, 7, 19)}</div></div>`;
+};
+
+S.costos = () => `${head(T('costos'), 'CPK')}
+  <div class="card">
+    ${FIELD(C().c + '/L', mf(6.2))}${FIELD('km/L', '35')}
+    <div class="two">${FIELD(C().c, mf(70))}${FIELD('km', '2500')}</div>
+    ${FIELD(C().c + '/km', mf(.05))}${FIELD(C().c + '/mes', mf(450))}
+    <div class="two">${FIELD('km/día', '130')}${FIELD('días/mes', '26')}</div></div>
+  <div class="gb"><div class="in"><div class="mut">${T('km')}</div><div class="big" style="font-size:46px">${money(CPK)}</div></div></div>
+  <div class="card"><div class="t2">Metas</div>
+    <div class="two">${FIELD(T('km'), mf(1))}${FIELD(T('hora'), mf(20))}</div>
+    <div class="two">${FIELD(T('minu'), mf(.33))}${FIELD('% rojo', '70')}</div></div>
+  <div class="card"><div class="t2">Filtros</div>
+    <div class="two">${FIELD('★ min', f2(4.5))}${FIELD('km max', '3')}</div>
+    ${SW(true, 'Auto-rechazo')}</div>
+  <div class="btn c">OK</div>`;
+
+const HIST = [
+  {t:'08:42', o:OFFERS.ok, on:true}, {t:'08:31', o:OFFERS.warn, on:false},
+  {t:'08:17', o:{app:'Uber', pay:11.80, pk:.8, pm:3, tk:5.9, tm:15, rat:4.88, pg:'Pix'}, on:true},
+  {t:'08:05', o:OFFERS.bad, on:false},
+  {t:'07:52', o:{app:'99', pay:12.40, pk:1.1, pm:4, tk:6.2, tm:17, rat:4.95, pg:'Dinheiro'}, on:true}
+];
+function hoy(rows) {
+  let net = 0, km = 0, mn = 0, c = 0;
+  rows.forEach(h => { if (h.on) { const r = ev(h.o); net += r.net; km += r.km; mn += r.mn; c++; } });
+  return `<div class="mut">${rows.length} / ${c}</div><div class="n">${money(net)}</div>
+    <div class="mut">${c ? money(net / km) + ' ' + T('km') + ', ' + money(net / (mn / 60)) + ' ' + T('hora') : '—'}</div>`;
+}
+S.hist = () => `${head(T('hist'), T('tag'))}
+  <div class="gb"><div class="in hoy" data-hoy>${hoy(HIST)}</div></div>
+  ${HIST.map((h, i) => { const r = ev(h.o); return `<div class="h" data-i="${i}"><div class="lt ${r.light}"></div>
+    <div class="grow"><b>${h.t}, ${h.o.app}, ${money(h.o.pay)}</b><div class="mut">${h.o.pg}, ★ ${f2(h.o.rat)}, ${money(r.nk)}/km, ${money(r.nh)}/h</div></div>
+    <div class="ck ${h.on ? 'on' : ''}" data-ck>✓</div></div>`; }).join('')}`;
+
+S.ajustes = () => `<div class="row"><div class="grow"><div class="brand">${T('ajustes')}</div></div><div class="gear" data-go="inicio" style="font-size:13px;width:auto;padding:0 16px;border-radius:99px">${T('volver')}</div></div>
+  <div class="card"><div class="t2">${T('idioma')}</div>${langPicker()}</div>
+  <div class="card"><div class="t2">${T('pais')}</div>${countryGrid()}</div>
+  <div class="card"><div class="t2">${T('fondo')}</div>
+    <div class="chips2">${[['dark', '☾', 'oscuro'], ['light', '☀', 'claro'], ['auto', '◐', 'auto']].map(([k, ic, n]) => `<div class="chip ${k === mode ? 'sel' : ''}" data-mode="${k}"><span style="display:block;font-size:18px">${ic}</span>${T(n)}</div>`).join('')}</div>
+    <div class="mut">${T('autod')}</div></div>
+  <div class="card"><div class="t2">${T('tema')}</div>
+    <div class="sws">${THEMES.map(([k, g], i) => `<div class="chip ${k === theme ? 'sel' : ''}" data-theme-pick="${k}"><i style="background:${g}"></i>${THN[lang][i]}</div>`).join('')}</div></div>
+  <div class="card"><div class="t2">${T('panel')}</div>${SW(true, T('voz'))}${SW(true, T('arriba'))}${SW(false, T('debug'))}</div>
+  <div class="btn g">${T('reset')}</div>`;
+
+/* ---------- Diálogos de permisos ---------- */
+const ICON = {
+  0: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  1: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><rect x="8" y="8" width="13" height="13" rx="3" fill="#ffffff55"/></svg>',
+  2: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg>'
+};
+const dialog = i => `<div class="scrim"><div class="dlg"><div class="ic">${ICON[i]}</div><h3>${T('q' + (i + 1))}</h3><div class="why">${T('w' + (i + 1))}</div>
+  <div class="bs"><div class="dbtn y" data-dlg="yes">${T('allow')}</div><div class="dbtn" data-dlg="no">${T('deny')}</div></div></div></div>`;
+
+const NAV = ['inicio', 'costos', 'hist', 'ruta'];
+const nav = a => `<div class="nav">${NAV.map(k => `<button data-go="${k === 'ruta' ? 'panel' : k}" class="${(k === 'ruta' ? 'panel' : k) === a ? 'on' : ''}">${T(k)}</button>`).join('')}</div>`;
+const bar = '<div class="status"><span>08:15</span><span>5G  87%</span></div>';
+const scr = h => `<div class="scr">${h}</div>`;
+function frame(body, active, fixed, extra, th, bg) {
+  return `<div class="phone ${fixed ? 'fixed' : ''}" ${th ? `data-theme="${th}"` : ''} ${bg ? `data-bg="${bg}"` : ''}><div class="screen">${bar}${body}${active === null ? '' : nav(active)}${extra || ''}</div></div>`;
+}
+
+/* ---------- Prototipo ---------- */
+let cur = 'inicio', light = 'wait', bubOpen = false, dlg = -1, step = 'welcome';
+const PM = {screen: false, over: false, notif: false};
+const pmList = () => [PM.screen, PM.over, PM.notif];
+function drawProto() {
+  const el = document.getElementById('proto');
+  const missing = pmList().filter(x => !x).length;
+  let body, active = cur;
+  if (step === 'welcome') { body = scr(S.bienvenida()); active = null; }
+  else if (cur === 'panel') {
+    body = `<div class="demo">${['wait', 'ok', 'warn', 'bad'].map(k => `<div class="btn ${light === k ? 'c' : 'g'}" data-l="${k}">${k === 'wait' ? '…' : T(WORD[k])}</div>`).join('')}</div>${light === 'wait' ? mapApp(bubOpen, missing) : rideApp(light)}`;
+  } else if (cur === 'ajustes') { body = scr(S.ajustes()); active = null; }
+  else body = scr(S[cur](PM));
+  el.className = 'phone fixed';
+  el.innerHTML = `<div class="screen">${bar}${body}${active === null ? '' : nav(active)}${dlg >= 0 ? dialog(dlg) : ''}</div>`;
+}
+
+/* ---------- Tablero ---------- */
+function drawBoard() {
+  const P2 = {screen: true, over: true, notif: false};
+  const items = [
+    ['Bienvenida', frame(scr(S.bienvenida()), null, true)],
+    ['Inicio con un permiso pendiente', frame(scr(S.inicio(P2)), 'inicio', true)],
+    ['Permiso 1: lectura de pantalla', frame(scr(S.inicio({screen: false, over: false, notif: false})), 'inicio', true, dialog(0))],
+    ['Permiso 2: ventana flotante', frame(scr(S.inicio({screen: true, over: false, notif: false})), 'inicio', true, dialog(1))],
+    ['Permiso 3: acceso a notificaciones', frame(scr(S.inicio(P2)), 'inicio', true, dialog(2))],
+    ['Costos y metas', frame(scr(S.costos()), 'costos', true)],
+    ['Historial', frame(scr(S.hist()), 'hist', true)],
+    ['Ajustes', frame(scr(S.ajustes()), null, true)],
+    ['Flotante minimizado', frame(mapApp(false, 0), 'panel', true)],
+    ['Flotante: permiso pendiente', frame(mapApp(false, 1), 'panel', true)],
+    ['Flotante con demanda abierta', frame(mapApp(true, 0), 'panel', true)],
+    ['Flotante: oferta buena', frame(rideApp('ok'), 'panel', true)],
+    ['Flotante: oferta dudosa', frame(rideApp('warn'), 'panel', true)],
+    ['Flotante: oferta mala', frame(rideApp('bad'), 'panel', true)],
+    ['Tema cobre', frame(rideApp('ok'), 'panel', true, '', 'cobre')],
+    ['Tema titanio', frame(scr(S.inicio(P2)), 'inicio', true, '', 'titanio')],
+    ['Tema granate', frame(scr(S.ajustes()), null, true, '', 'granate')],
+    ['Tema camaleón azul', frame(scr(S.inicio(P2)), 'inicio', true, '', 'camaleon')],
+    ['Tema oro', frame(rideApp('warn'), 'panel', true, '', 'oro')],
+    ['Tema lima', frame(rideApp('ok'), 'panel', true, '', 'lima')],
+    ['Tema violeta', frame(scr(S.hist()), 'hist', true, '', 'violeta')],
+    ['Fondo claro: Inicio', frame(scr(S.inicio(P2)), 'inicio', true, '', null, 'light')],
+    ['Fondo claro: Ajustes', frame(scr(S.ajustes()), null, true, '', 'turquesa', 'light')],
+    ['Fondo claro: permiso', frame(scr(S.inicio({screen: false, over: false, notif: false})), 'inicio', true, dialog(0), 'zafiro', 'light')]
+  ];
+  document.getElementById('board').innerHTML = items.map(([n, h]) => `<figure>${h}<figcaption>${n}</figcaption></figure>`).join('');
+}
+
+/* ---------- Interacciones ---------- */
+const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+function applyMode() {
+  const light = mode === 'light' || (mode === 'auto' && mq && mq.matches);
+  if (light) document.documentElement.dataset.bg = 'light'; else document.documentElement.removeAttribute('data-bg');
+}
+if (mq && mq.addEventListener) mq.addEventListener('change', applyMode);
+function redraw() { drawProto(); drawBoard(); }
+function nextMissing(from) { for (let i = from + 1; i < 3; i++) if (!pmList()[i]) return i; return -1; }
+const KEYS = ['screen', 'over', 'notif'];
+document.addEventListener('click', e => {
+  const t = e.target, inP = t.closest('#proto');
+  let m;
+  if ((m = t.closest('[data-lang]')) && inP) { lang = m.dataset.lang; document.documentElement.lang = lang; return redraw(); }
+  if ((m = t.closest('[data-ct]')) && inP) { ci = +m.dataset.ct; return redraw(); }
+  if ((m = t.closest('[data-theme-pick]')) && inP) {
+    theme = m.dataset.themePick;
+    if (theme === 'rojo') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = theme;
+    return drawProto();
+  }
+  if ((m = t.closest('[data-mode]')) && inP) { mode = m.dataset.mode; applyMode(); return drawProto(); }
+  if (t.closest('[data-start]') && inP) { step = 'app'; cur = 'inicio'; dlg = nextMissing(-1); return drawProto(); }
+  if ((m = t.closest('[data-go]')) && inP) { cur = m.dataset.go; return drawProto(); }
+  if ((m = t.closest('[data-l]')) && inP) { light = m.dataset.l; return drawProto(); }
+  if ((m = t.closest('[data-bub]')) && inP) {
+    if (m.hasAttribute('data-fix')) { dlg = pmList().indexOf(false); } else bubOpen = !bubOpen;
+    return drawProto();
+  }
+  if ((m = t.closest('[data-allow]')) && inP) { dlg = +m.dataset.allow; return drawProto(); }
+  if ((m = t.closest('[data-dlg]')) && inP) {
+    if (m.dataset.dlg === 'yes') PM[KEYS[dlg]] = true;
+    dlg = nextMissing(dlg);
+    return drawProto();
+  }
+  if ((m = t.closest('[data-sw]'))) { m.classList.toggle('on'); return; }
+  if ((m = t.closest('[data-ck]'))) {
+    m.classList.toggle('on');
+    const ph = m.closest('.phone');
+    const rows = [...ph.querySelectorAll('.h')].map(h => ({o: HIST[+h.dataset.i].o, on: h.querySelector('.ck').classList.contains('on')}));
+    ph.querySelector('[data-hoy]').innerHTML = hoy(rows);
+  }
+});
+document.addEventListener('input', e => {
+  if (!e.target.dataset.k) return;
+  const ph = e.target.closest('.phone');
+  const v = k => parseFloat((lang === 'en' ? ph.querySelector(`[data-k="${k}"]`).value.replace(/,/g, '') : ph.querySelector(`[data-k="${k}"]`).value.replace(/\./g, '').replace(',', '.'))) || 0;
+  ph.querySelector('[data-calc]').innerHTML = calcCard(v('pay'), v('km'), v('mn'));
+});
+
+redraw();
+</script>
+</body>
+</html>
